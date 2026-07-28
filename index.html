@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOFmedia Coaching | Crypto Education & Guidance</title>
+  <meta name="description" content="TOFmedia Coaching helps beginners and intermediate investors navigate crypto with confidence. 1-on-1 sessions, courses, wallet setup, and more.">
+  <meta name="keywords" content="crypto coaching, bitcoin education, wallet setup, DeFi tutorial, NFT guidance, TOFmedia">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="TOFmedia Coaching | Crypto Education & Guidance">
+  <meta property="og:description" content="Walk through crypto tasks with a friendly, experienced guide. TOFmedia Coaching makes crypto simple.">
+  <meta property="og:image" content="https://placehold.co/1200x630">
+  <meta property="og:url" content="https://tofmedia.wallet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TOFmedia Coaching | Crypto Education & Guidance">
+  <meta name="twitter:description" content="Walk through crypto tasks with a friendly, experienced guide. TOFmedia Coaching makes crypto simple.">
+  <meta name="twitter:image" content="https://placehold.co/1200x630">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231a3a5c'/%3E%3Ctext x='50' y='67' font-size='48' text-anchor='middle' fill='%23f0a500' font-family='Georgia,serif' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TOFmedia Coaching",
+    "url": "https://tofmedia.wallet",
+    "description": "Crypto coaching and education for beginners and intermediate investors.",
+    "serviceType": "Crypto Coaching"
+  }
+  </script>
+  <style>
+    :root {
+      --cobalt: #1a3a5c;
+      --cobalt-dark: #0f2540;
+      --cobalt-light: #2a5a8c;
+      --amber: #f0a500;
+      --amber-light: #f7c948;
+      --jade: #1a7a5c;
+      --jade-light: #2aaa7c;
+      --cream: #fdf6e3;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-mid: #3a3a5a;
+      --text-light: #6a6a8a;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(26,58,92,0.13);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cream); color: var(--text-dark); }
+
+    /* ZELLIGE PATTERN */
+    .zellige-bg {
+      background-color: var(--cobalt-dark);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(240,165,0,0.07) 0px, rgba(240,165,0,0.07) 2px, transparent 2px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(240,165,0,0.07) 0px, rgba(240,165,0,0.07) 2px, transparent 2px, transparent 20px),
+        repeating-linear-gradient(0deg, rgba(26,122,92,0.05) 0px, rgba(26,122,92,0.05) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(90deg, rgba(26,122,92,0.05) 0px, rgba(26,122,92,0.05) 1px, transparent 1px, transparent 20px);
+    }
+    .zellige-border {
+      border-top: 4px solid transparent;
+      border-image: repeating-linear-gradient(90deg, var(--amber) 0px, var(--amber) 10px, var(--cobalt-light) 10px, var(--cobalt-light) 20px, var(--jade) 20px, var(--jade) 30px) 4;
+    }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--cobalt-dark);
+      border-bottom: 3px solid var(--amber);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    }
+    nav {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 68px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 900; color: var(--cobalt-dark);
+      font-family: Georgia, serif; flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(240,165,0,0.3);
+    }
+    .logo-text { color: var(--white); font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
+    .logo-text span { color: var(--amber); display: block; font-size: 0.7rem; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber); color: var(--cobalt-dark);
+      padding: 9px 20px; border-radius: 8px; font-weight: 700;
+      text-decoration: none; font-size: 0.9rem; transition: background 0.2s, transform 0.1s;
+    }
+    .nav-cta:hover { background: var(--amber-light); transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(240,165,0,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(26,122,92,0.1) 0%, transparent 40%);
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; padding: 80px 24px;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(240,165,0,0.15); border: 1px solid rgba(240,165,0,0.4);
+      color: var(--amber-light); padding: 6px 14px; border-radius: 20px;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+      color: var(--white); line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--amber); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,0.78); font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.7; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
+      color: var(--cobalt-dark); padding: 14px 28px; border-radius: 10px;
+      font-weight: 800; font-size: 1rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(240,165,0,0.4); transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(240,165,0,0.5); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.35); padding: 14px 28px;
+      border-radius: 10px; font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(240,165,0,0.25);
+      border-radius: 20px; padding: 32px; backdrop-filter: blur(10px);
+      width: 100%; max-width: 340px;
+    }
+    .hero-card-title { color: var(--amber); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+    .stat-row { display: flex; justify-content: space-between; margin-bottom: 16px; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--white); }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+    .divider { height: 1px; background: rgba(240,165,0,0.2); margin: 16px 0; }
+    .task-list { list-style: none; }
+    .task-list li { color: rgba(255,255,255,0.8); font-size: 0.88rem; padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+    .task-list li::before { content: '✓'; color: var(--jade-light); font-weight: 700; }
+
+    /* SECTION SHARED */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-align: center; color: var(--amber); font-size: 0.8rem;
+      font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900; color: var(--cobalt-dark); margin-bottom: 12px;
+    }
+    .section-sub {
+      text-align: center; color: var(--text-light); font-size: 1.05rem;
+      max-width: 560px; margin: 0 auto 52px;
+    }
+
+    /* SERVICES */
+    #services { background: var(--white); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 32px 24px; border: 1px solid rgba(26,58,92,0.1);
+      transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--amber), var(--jade-light));
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 14px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--cobalt-dark); margin-bottom: 8px; }
+    .service-card p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.6; margin-bottom: 16px; }
+    .service-price {
+      display: inline-block; background: var(--cobalt-dark); color: var(--amber);
+      padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+    }
+
+    /* HOW IT WORKS */
+    #how-it-works { background: var(--cream); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;
+      position: relative;
+    }
+    .step {
+      text-align: center; padding: 24px 16px;
+    }
+    .step-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-light));
+      color: var(--amber); font-size: 1.4rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; box-shadow: 0 4px 16px rgba(26,58,92,0.25);
+    }
+    .step h3 { font-size: 1rem; font-weight: 800; color: var(--cobalt-dark); margin-bottom: 8px; }
+    .step p { color: var(--text-mid); font-size: 0.88rem; line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--white); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .testi-card {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 28px; border: 1px solid rgba(26,58,92,0.08);
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"'; position: absolute; top: 12px; left: 20px;
+      font-size: 5rem; color: rgba(240,165,0,0.15); font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .testi-stars { color: var(--amber); font-size: 1rem; margin-bottom: 12px; }
+    .testi-card p { color: var(--text-mid); font-size: 0.92rem; line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--cobalt-light), var(--jade));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 1rem; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 700; color: var(--cobalt-dark); font-size: 0.9rem; }
+    .testi-role { color: var(--text-light); font-size: 0.78rem; }
+
+    /* TRUST BADGES */
+    .trust-bar {
+      background: var(--cobalt-dark); padding: 28px 24px;
+    }
+    .trust-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 32px;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      color: rgba(255,255,255,0.8); font-size: 0.9rem; font-weight: 600;
+    }
+    .trust-item span:first-child { font-size: 1.4rem; }
+
+    /* CONTACT */
+    #contact { background: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    }
+    .contact-info h3 { font-size: 1.4rem; font-weight: 800; color: var(--cobalt-dark); margin-bottom: 12px; }
+    .contact-info p { color: var(--text-mid); line-height: 1.7; margin-bottom: 24px; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid rgba(26,58,92,0.1);
+      color: var(--text-mid); font-size: 0.92rem;
+    }
+    .contact-detail span:first-child { font-size: 1.3rem; }
+    .contact-form {
+      background: var(--white); border-radius: var(--radius);
+      padding: 36px; box-shadow: var(--shadow);
+      border-top: 4px solid var(--amber);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--cobalt-dark); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; border-radius: 8px;
+      border: 1.5px solid rgba(26,58,92,0.18); background: var(--cream);
+      font-size: 0.92rem; color: var(--text-dark); font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--amber);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      width: 100%; padding: 13px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--cobalt), var(--cobalt-light));
+      color: var(--white); font-size: 1rem; font-weight: 700;
+      border: none; cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--cobalt-dark); color: rgba(255,255,255,0.7);
+      padding: 48px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 36px;
+    }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 12px; max-width: 280px; }
+    .footer-col h4 { color: var(--amber); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--amber); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.82rem; }
+    .footer-domain { color: var(--amber); font-weight: 600; font-size: 0.82rem; }
+
+    /* ORNAMENT */
+    .ornament {
+      text-align: center; color: var(--amber); font-size: 1.4rem;
+      letter-spacing: 8px; margin: 0 auto 32px; opacity: 0.6;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 68px; left: 0; right: 0; background: var(--cobalt-dark);
+        padding: 20px 24px; gap: 16px; border-bottom: 2px solid var(--amber);
+      }
+      .nav-links.open + .nav-cta { display: block; margin: 0 24px 16px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">T</div>
+      <div class="logo-text">TOFmedia <span>Coaching</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Session</a>
+    <div class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero zellige-bg">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Crypto Made Simple</div>
+      <h1>Your Friendly Guide to <em>Crypto Confidence</em></h1>
+      <p>TOFmedia Coaching walks you through every crypto task — step by step, at your pace. No jargon, no confusion, just clear and friendly guidance from someone who's been there.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Book Your First Session</a>
+        <a href="#services" class="btn-secondary">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-title">✦ Client Results</div>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Clients Coached</div></div>
+          <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+          <div class="stat"><div class="stat-num">5★</div><div class="stat-label">Avg Rating</div></div>
+        </div>
+        <div class="divider"></div>
+        <ul class="task-list">
+          <li>Wallet Setup & Security</li>
+          <li>Buying & Selling Crypto</li>
+          <li>DeFi & Staking Basics</li>
+          <li>NFT Walkthroughs</li>
+          <li>Portfolio Strategy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar zellige-border">
+  <div class="trust-inner">
+    <div class="trust-item"><span>🔒</span><span>Safe & Secure Guidance</span></div>
+    <div class="trust-item"><span>🎓</span><span>Beginner Friendly</span></div>
+    <div class="trust-item"><span>💬</span><span>1-on-1 Personal Sessions</span></div>
+    <div class="trust-item"><span>⚡</span><span>Real-Time Walkthroughs</span></div>
+    <div class="trust-item"><span>🌍</span><span>Available Worldwide</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">✦ What We Offer</div>
+    <h2 class="section-title">Coaching Services</h2>
+    <p class="section-sub">From your very first wallet to advanced DeFi strategies — we've got a session for every stage of your crypto journey.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌱</div>
+        <h3>Crypto Starter Session</h3>
+        <p>Perfect for beginners. We'll cover what crypto is, how to stay safe, and set up your first wallet together in real time.</p>
+        <span class="service-price">From $49</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👛</div>
+        <h3>Wallet Setup & Security</h3>
+        <p>Get your hardware or software wallet configured correctly. Learn seed phrase safety, backup strategies, and best practices.</p>
+        <span class="service-price">From $69</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Trading & Portfolio Review</h3>
+        <p>Walk through exchanges, understand market basics, and get a personalized review of your current crypto holdings.</p>
+        <span class="service-price">From $99</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏦</div>
+        <h3>DeFi & Staking Walkthrough</h3>
+        <p>Explore decentralized finance hands-on. We'll walk through staking, liquidity pools, and yield strategies together.</p>
+        <span class="service-price">From $119</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="section-label">✦ The Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Getting started is easy. We keep it simple, friendly, and completely at your pace.</p>
+    <div class="ornament">◆ ◇ ◆ ◇ ◆</div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Book a Session</h3>
+        <p>Choose the service that fits your needs and pick a time that works for you. No commitment required.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We Connect</h3>
+        <p>Join a friendly video call with your coach. We'll chat about your goals and where you're starting from.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Walk Through Together</h3>
+        <p>Your coach guides you through every step in real time — screen sharing, live demos, and Q&A included.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Leave Confident</h3>
+        <p>Walk away with new skills, a summary of what we covered, and the confidence to keep going on your own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">✦ Happy Clients</div>
+    <h2 class="section-title">What People Are Saying</h2>
+    <p class="section-sub">Real feedback from real people who went from confused to confident.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>I had zero idea how crypto worked. After one session with TOFmedia Coaching, I had my wallet set up and actually understood what I was doing. Couldn't recommend more!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Sarah M.</div><div class="testi-role">First-time crypto investor</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>The DeFi walkthrough was exactly what I needed. My coach was patient, clear, and made everything feel manageable. I'm now staking confidently on my own!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div><div class="testi-name">James T.</div><div class="testi-role">DeFi explorer</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>I was nervous about security and keeping my crypto safe. TOFmedia walked me through everything step by step. I finally feel like I know what I'm doing!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Rachel K.</div><div class="testi-role">Security-focused hodler</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">✦ Get In Touch</div>
+    <h2 class="section-title">Book Your Session</h2>
+    <p class="section-sub">Ready to start your crypto journey? Reach out and we'll find the perfect session for you.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's Talk Crypto 🤝</h3>
+        <p>Whether you're a complete beginner or looking to level up your skills, TOFmedia Coaching is here to help. Send us a message and we'll get back to you within 24 hours.</p>
+        <div class="contact-detail"><span>🌐</span><span>tofmedia.wallet</span></div>
+        <div class="contact-detail"><span>📅</span><span>Sessions available Mon–Sat, flexible hours</span></div>
+        <div class="contact-detail"><span>💻</span><span>100% online via video call</span></div>
+        <div class="contact-detail"><span>🌍</span><span>Clients worldwide welcome</span></div>
+      </div>
+      <div class="contact-form">
+        <form action="mailto:OWNER_EMAIL_ADDRESS" method="post" enctype="text/plain">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Alex Johnson" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="service">I'm interested in…</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              <option>Crypto Starter Session ($49)</option>
+              <option>Wallet Setup & Security ($69)</option>
+              <option>Trading & Portfolio Review ($99)</option>
+              <option>DeFi & Staking Walkthrough ($119)</option>
+              <option>Not sure — let's chat!</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me a bit about where you're starting from and what you'd like to learn…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message 🚀</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="zellige-bg">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="logo-mark">T</div>
+        <div class="logo-text" style="color:white;">TOFmedia <span>Coaching</span></div>
+      </a>
+      <p>Friendly, hands-on crypto coaching for everyone. We walk you through every task so you leave confident and capable.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Starter Session</a></li>
+        <li><a href="#services">Wallet Setup</a></li>
+        <li><a href="#services">Portfolio Review</a></li>
+        <li><a href="#services">DeFi Walkthrough</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Book a Session</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:1100px;margin:0 auto;">
+    <p>© 2025 TOFmedia Coaching. All rights reserved.</p>
+    <p class="footer-domain">🌐 tofmedia.wallet</p>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
+<style>.ud-freemium-badge-dismiss{background:none;border:none;cursor:pointer;padding:0;margin-left:8px;display:inline-flex;align-items:center;color:rgba(255,255,255,0.6);transition:color 0.15s}.ud-freemium-badge-dismiss:hover{color:#fff}.ud-freemium-modal-overlay{visibility:hidden;opacity:0;transition:opacity 0.15s}.ud-freemium-modal-overlay.ud-visible{visibility:visible;opacity:1}.ud-freemium-modal{background:rgba(20,20,20,0.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.4);color:#fff;padding:28px 24px;max-width:360px;width:calc(100% - 32px);text-align:center}.ud-freemium-modal h3{margin:0 0 8px;font-size:16px;font-weight:600}.ud-freemium-modal p{margin:0 0 20px;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.75)}.ud-freemium-modal-cta{display:inline-block;padding:10px 24px;background:#00C9FF;color:#000;font-size:13px;font-weight:600;border-radius:20px;text-decoration:none;transition:background 0.15s}.ud-freemium-modal-cta:hover{background:#33d4ff}.ud-freemium-modal-close{display:block;margin:12px auto 0;background:none;border:none;color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;padding:4px}.ud-freemium-modal-close:hover{color:#fff}@media(max-width:480px){.ud-freemium-badge a{padding:4px 8px !important;font-size:11px !important;gap:4px !important}.ud-freemium-badge svg{width:14px !important;height:14px !important}.ud-freemium-badge-dismiss{margin-left:4px}}</style>
+<div class="ud-freemium-badge" style="position:fixed !important;bottom:12px !important;right:12px !important;z-index:2147483647 !important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;background:rgba(0,0,0,0.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:12px;font-weight:500;border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.15);">
+    <a href="https://unstoppabledomains.com/products/ai-credits" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 196 196"><path fill="#00C9FF" d="M187.833 19.1494V81.1034L8.16666 154.322L187.833 19.1494Z"/><path fill="rgba(255,255,255,0.9)" d="M154.146 16.3333V123.345C154.146 154.45 129.008 179.667 98 179.667C66.9924 179.667 41.8542 154.45 41.8542 123.345V78.2873L75.5417 59.7011V123.345C75.5417 128.573 77.6121 133.587 81.2973 137.284C84.9826 140.981 89.981 143.057 95.1927 143.057C100.405 143.057 105.403 140.981 109.088 137.284C112.773 133.587 114.844 128.573 114.844 123.345V38.0172L154.146 16.3333Z"/></svg>
+      Made with Unstoppable Domains
+    </a>
+    <button class="ud-freemium-badge-dismiss" onclick="document.getElementById('ud-freemium-modal').classList.add('ud-visible')" aria-label="About this watermark">
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+<div id="ud-freemium-modal" class="ud-freemium-modal-overlay" style="position:fixed !important;inset:0 !important;z-index:2147483647 !important;display:flex !important;align-items:center !important;justify-content:center !important;background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;" onclick="if(event.target===this)this.classList.remove('ud-visible')">
+  <div class="ud-freemium-modal">
+    <h3>Remove this watermark</h3>
+    <p>This site was built with Unstoppable Domains AI Site Builder. The site owner can remove this watermark by subscribing to an AI Credits plan.</p>
+    <a href="https://unstoppabledomains.com/products/ai-credits" target="_blank" rel="noopener noreferrer" class="ud-freemium-modal-cta">View Plans</a>
+    <button class="ud-freemium-modal-close" onclick="this.closest('.ud-freemium-modal-overlay').classList.remove('ud-visible')">Dismiss</button>
+  </div>
+</div>
+</body>
+</html>
